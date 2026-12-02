@@ -1,0 +1,16 @@
+{
+  "eboot_sha256": "4c70ba1c3cb0479abaddf1fe9c6e2e15b4ce43363560dfdd4dcd7009b4af05c1",
+  "edits": [
+    {
+      "rva": "0x146f5cd",
+      "original": "be1e0000004c89e70f44f1ff5048498b074c89ff31f6ff5048",
+      "change": "mov esi,30 -> mov esi,60"
+    },
+    {
+      "rva": "0x146f5fd",
+      "original": "be1e0000004c89e70f44f1ff5048498b074c89ffbe01000000ff5048",
+      "change": "mov esi,30 -> mov esi,60"
+    }
+  ],
+  "status": "Unsuccessful experiment; user reported 30-33 FPS; patches removed from console"
+}

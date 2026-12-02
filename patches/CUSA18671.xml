@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <TitleID>
+    <ID>CUSA18671</ID>
+  </TitleID>
+  <Metadata Title="Crysis Remastered" Name="60 FPS engine mode limits (experimental)" Note="Research only: reported result 30-33 FPS; not a working 60 FPS fix." Author="Local custom patch" PatchVer="1.0" AppVer="mask" AppElf="eboot.bin">
+    <PatchList>
+      <Line Type="mask_byte" Address="BE 1E 00 00 00 4C 89 E7 0F 44 F1 FF 50 48 49 8B 07 4C 89 FF 31 F6 FF 50 48" Offset="+1" Value="0x3c" />
+      <Line Type="mask_byte" Address="BE 1E 00 00 00 4C 89 E7 0F 44 F1 FF 50 48 49 8B 07 4C 89 FF BE 01 00 00 00 FF 50 48" Offset="+1" Value="0x3c" />
+    </PatchList>
+  </Metadata>
+</Patch>

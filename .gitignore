@@ -1,0 +1,10 @@
+__pycache__/
+build/
+*.pkg
+*.bin
+*.elf
+*.self
+*.prx
+*.log
+*.zip
+.venv/
