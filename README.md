@@ -6,7 +6,7 @@
 
 **Рекомендуется только для PS4 Pro в рамках дальнейших экспериментов. На PS4 Pro не проверено; достижение 60 FPS не подтверждено. Для обычной PS4 не рекомендуется: в испытании наблюдалось 30–33 FPS.**
 
-**Статус: эксперимент не дал рабочих 60 FPS.** На обычной PS4 пользователь наблюдал около 30–33 FPS. После испытаний патчи удалены с консоли. Это архив исследования, а не готовый FPS fix.
+**Статус: эксперимент не дал рабочих 60 FPS.** На моей обычной PS4 я получил около 30–33 FPS. После испытаний я удалил патчи с консоли. Это архив исследования, а не готовый FPS fix.
 
 ## Проверенная сборка
 
@@ -19,10 +19,10 @@
 
 | Вариант | Изменение | Наблюдение |
 | --- | --- | --- |
-| AFR, цель 60 | `sys_maxfps = 60`, `r_DRMinTargetGPUTime = 16.5`, fliprate_remover | Пользователь сообщил о зависании загрузки на 100%; точная причина не установлена |
-| AFR, цель 50 | `sys_maxfps = 50`, GPU target 20 ms, fliprate_remover выключен | По сообщению пользователя остался лимит 30 FPS |
-| Машинный патч | Два установщика лимита 30 заменены на 60, AFR выключен | Пользователь сообщил о 30 FPS |
-| Машинный патч + fliprate_remover | Дополнительно включено снятие системного flip-rate лимита | Пользователь сообщил, что выше 33 FPS не поднимается |
+| AFR, цель 60 | `sys_maxfps = 60`, `r_DRMinTargetGPUTime = 16.5`, fliprate_remover | У меня загрузка зависла на 100%; точную причину я не установил |
+| AFR, цель 50 | `sys_maxfps = 50`, GPU target 20 ms, fliprate_remover выключен | У меня остался лимит 30 FPS |
+| Машинный патч | Два установщика лимита 30 заменены на 60, AFR выключен | Я получил 30 FPS |
+| Машинный патч + fliprate_remover | Дополнительно включено снятие системного flip-rate лимита | У меня FPS не поднимался выше 33 |
 | Откат | Удалены XML, файл активации, два AFR-конфига и добавленные подключения плагинов для игры | Отсутствие файлов проверено по FTP; FPS после отката отдельно не измерялись |
 
 Полноценные замеры времени кадра и контролируемое сравнение одинаковых сцен не проводились. Показания 30–33 FPS не доказывают ни снятия всех ограничений, ни конкретного аппаратного предела. Причина оставшегося ограничения не установлена.
@@ -84,11 +84,11 @@ python src/build_patch.py /path/to/eboot.bin --out build
 
 ## English
 
-**Recommended only for PS4 Pro for further experimentation. Untested on PS4 Pro; 60 FPS has not been verified. Not recommended for base PS4: the reported test result was 30–33 FPS.**
+**Recommended only for PS4 Pro for further experimentation. Untested on PS4 Pro; 60 FPS has not been verified. Not recommended for base PS4: my test result was 30–33 FPS.**
 
 ### Status
 
-This experiment did **not** produce a working 60 FPS fix. The base PS4 user reported approximately 30–33 FPS, and all experimental patches were subsequently removed from the console. This repository preserves the research and reproduction tools.
+This experiment did **not** produce a working 60 FPS fix. I measured approximately 30–33 FPS on my base PS4 and subsequently removed all experimental patches from the console. This repository preserves the research and reproduction tools.
 
 ### Investigated build
 
@@ -101,10 +101,10 @@ This experiment did **not** produce a working 60 FPS fix. The base PS4 user repo
 
 | Attempt | Change | Observation |
 | --- | --- | --- |
-| AFR, 60 FPS target | `sys_maxfps = 60`, `r_DRMinTargetGPUTime = 16.5`, fliprate_remover | User reported loading stuck at 100%; the cause was not established |
-| AFR, 50 FPS target | `sys_maxfps = 50`, GPU target 20 ms, fliprate_remover disabled | User reported a remaining 30 FPS limit |
-| Machine-code patch | Changed two mode-specific 30 FPS setters to 60; AFR disabled | User reported 30 FPS |
-| Machine-code patch + fliprate_remover | Also enabled system flip-rate limit removal | User reported no more than 33 FPS |
+| AFR, 60 FPS target | `sys_maxfps = 60`, `r_DRMinTargetGPUTime = 16.5`, fliprate_remover | Loading got stuck at 100% in my test; I did not establish the cause |
+| AFR, 50 FPS target | `sys_maxfps = 50`, GPU target 20 ms, fliprate_remover disabled | I still had a 30 FPS limit |
+| Machine-code patch | Changed two mode-specific 30 FPS setters to 60; AFR disabled | I got 30 FPS |
+| Machine-code patch + fliprate_remover | Also enabled system flip-rate limit removal | My FPS did not go above 33 |
 | Rollback | Removed XML, activation file, two AFR configs and game-specific plugin entries added during the experiment | File removal verified over FTP; post-rollback FPS was not separately measured |
 
 No controlled same-scene benchmark or full frame-time capture was performed. These observations establish neither complete limit removal nor a specific hardware ceiling. The remaining limitation has not been diagnosed.
